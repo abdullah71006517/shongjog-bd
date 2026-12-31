@@ -103,6 +103,6 @@ The database is one JSON file, database/data.json, written with file locking and
 
 Third-party: Leaflet 1.9.4, OpenStreetMap tiles, GSAP 3.12.5, Google Fonts, geography data credited above and documentary photographs credited in assets/images/CREDITS.md.
 
-Generative AI tools, including ChatGPT and Muse, were used during the hackathon round for code assistance, debugging, documentation and Bangla code comments. The team chose the problem, domain, features and data model, tested the running application, and is responsible for the submitted work.
+Generative AI tools, including Claude, Gemini and ChatGPT, were used during the hackathon round for code assistance, debugging, documentation and Bangla code comments. The team chose the problem, domain, features and data model, tested the running application, and is responsible for the submitted work.
 
 No real secret is in this repository: no .env file, no config/config.php, no uploaded evidence files and no API key. The demo passwords above are for judging only.
