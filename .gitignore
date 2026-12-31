@@ -1,0 +1,13 @@
+# গোপন / লাইভ ফাইল Git এ যাবে না
+.env
+config/config.php
+database/.data.lock
+database/*.tmp.*
+storage/install.lock
+storage/logs/*
+storage/private/uploads/*
+!storage/private/uploads/.gitkeep
+*.log
+vendor/
+node_modules/
+.DS_Store

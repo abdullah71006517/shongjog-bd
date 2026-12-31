@@ -1,0 +1,15 @@
+{
+  "autoload": {
+    "psr-4": {
+      "Shongjog\\": "app/"
+    }
+  },
+  "description": "National Crisis Coordination Platform for Bangladesh on shared cPanel hosting with a JSON file database",
+  "name": "shongjog/shongjog-bd",
+  "require": {
+    "ext-fileinfo": "*",
+    "ext-mbstring": "*",
+    "php": ">=8.1"
+  },
+  "type": "project"
+}

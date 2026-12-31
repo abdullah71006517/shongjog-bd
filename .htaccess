@@ -1,0 +1,13 @@
+Options -Indexes
+RewriteEngine On
+# Block private directories and files even when extracted into subdomain root
+RewriteRule ^(app|config|database|docs|storage|tests)(/|$) - [F,L]
+RewriteRule (^|/)\.env - [F,L]
+RewriteRule ^assets/images/CREDITS\.md$ - [L]
+RewriteRule \.(sql|log|md)$ - [F,L]
+# Serve real files (assets, sw.js, manifest, install.php) directly
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^(.*)$ index.php?r=$1 [QSA,L]
