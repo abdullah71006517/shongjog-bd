@@ -2,7 +2,7 @@
 
 National crisis coordination for Bangladesh. Verified need, available stock, approved allocation, dispatch, verified delivery and the shortage that remains.
 
-Live demo: https://a.ponnobicihtra.com
+Live demo: https://shongjogbd.ponnobicihtra.com/
 
 ## Hackathon domain
 
