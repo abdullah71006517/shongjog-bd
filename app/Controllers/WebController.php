@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: ওয়েব পেজের সব কাজ এখানে, লগইন থেকে অ্যাডমিন পর্যন্ত। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Controllers;
 use Shongjog\Core\{Database, Session, View, I18n, Geography};
@@ -9,22 +8,18 @@ use Shongjog\Validators\Validator;
 use Shongjog\Policies\Policy;
 
 final class WebController {
-    // বাংলা: user এর কাজ এখানে হয়।
     private function user(): ?array { return Session::user(); }
-    // বাংলা: csrf এর কাজ এখানে হয়।
     private function csrf(): void {
         if (!Session::checkCsrf($_POST['_csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
             throw new \RuntimeException('Session check failed. Reload the page and try again.', 419);
         }
     }
-    // বাংলা: needLogin এর কাজ এখানে হয়।
     private function needLogin(): array {
         $u = $this->user();
         if (!$u) { flash('info', 'Please log in first.'); redirect('/login'); }
         return $u;
     }
 
-    // বাংলা: হোম পেজ দেখায়।
     public function home(): void {
         $facilities = Database::all('facilities', ['status' => 'open'], ['id' => 1]);
         $areas = Queries::mapById('areas', array_column($facilities, 'area_id'));
@@ -45,7 +40,6 @@ final class WebController {
         ], 'Home');
     }
 
-    // বাংলা: কমান্ড সেন্টার দেখায়।
     public function command(): void {
         $areas = Queries::areaCards();
         $total = 0.0;
@@ -69,7 +63,6 @@ final class WebController {
         ], 'Command Center');
     }
 
-    // বাংলা: guidance এর কাজ এখানে হয়।
     public function guidance(): void {
         View::render('simple', [
             'heading' => 'Emergency guidance / জরুরি নির্দেশনা',
@@ -80,12 +73,10 @@ final class WebController {
         ], 'Emergency guidance');
     }
 
-    // বাংলা: credits এর কাজ এখানে হয়।
     public function credits(): void {
         View::render('credits', ['geography' => Geography::counts()], 'Credits');
     }
 
-    // বাংলা: lang এর কাজ এখানে হয়।
     public function lang(): void {
         I18n::set((string)($_GET['l'] ?? 'en'));
         header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? url('/')));
@@ -93,14 +84,10 @@ final class WebController {
     }
 
     // Auth
-    // বাংলা: loginForm এর কাজ এখানে হয়।
     public function loginForm(): void { View::render('auth', ['mode' => 'login'], 'Log in'); }
-    // বাংলা: registerForm এর কাজ এখানে হয়।
     public function registerForm(): void { View::render('auth', ['mode' => 'register'], 'Register'); }
-    // বাংলা: forgotForm এর কাজ এখানে হয়।
     public function forgotForm(): void { View::render('auth', ['mode' => 'forgot'], 'Reset password'); }
 
-    // বাংলা: নতুন অ্যাকাউন্ট খোলে।
     public function register(): void {
         $this->csrf();
         $name = Validator::str($_POST, 'name', 190, true);
@@ -127,7 +114,6 @@ final class WebController {
         redirect('/login');
     }
 
-    // বাংলা: লগইন যাচাই করে।
     public function login(): void {
         $this->csrf();
         $email = strtolower(trim((string)($_POST['email'] ?? '')));
@@ -156,10 +142,8 @@ final class WebController {
         redirect('/command');
     }
 
-    // বাংলা: লগইন থেকে বের করে।
     public function logout(): void { $this->csrf(); Session::logout(); redirect('/'); }
 
-    // বাংলা: forgot এর কাজ এখানে হয়।
     public function forgot(): void {
         $this->csrf();
         $email = strtolower(trim((string)($_POST['email'] ?? '')));
@@ -180,7 +164,6 @@ final class WebController {
         redirect('/login');
     }
 
-    // বাংলা: resetForm এর কাজ এখানে হয়।
     public function resetForm(): void {
         View::render('simple', [
             'heading' => 'Set a new password',
@@ -188,7 +171,6 @@ final class WebController {
         ], 'Reset password');
     }
 
-    // বাংলা: reset এর কাজ এখানে হয়।
     public function reset(): void {
         $this->csrf();
         $token = (string)($_POST['token'] ?? '');
@@ -206,7 +188,6 @@ final class WebController {
         redirect('/login');
     }
 
-    // বাংলা: mfaSetup এর কাজ এখানে হয়।
     public function mfaSetup(): void {
         $this->csrf();
         $this->needLogin();
@@ -216,7 +197,6 @@ final class WebController {
         View::render('admin', $this->adminData() + ['mfaSecret' => $secret], 'Admin');
     }
 
-    // বাংলা: mfaConfirm এর কাজ এখানে হয়।
     public function mfaConfirm(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -231,12 +211,10 @@ final class WebController {
     }
 
     // Incidents
-    // বাংলা: reportForm এর কাজ এখানে হয়।
     public function reportForm(): void {
         View::render('report', ['events' => Queries::events(), 'divisions' => Queries::divisions()], 'Report incident');
     }
 
-    // বাংলা: নতুন ঘটনা রিপোর্ট নেয়।
     public function report(): void {
         $this->csrf();
         $result = self::createIncident($_POST, $_FILES['evidence'] ?? null, $this->user());
@@ -244,7 +222,6 @@ final class WebController {
         redirect('/track');
     }
 
-    // বাংলা: createIncident এর কাজ এখানে হয়।
     public static function createIncident(array $in, ?array $file, ?array $user): array {
         $desc = Validator::str($in, 'description', 3000, true);
         $areaId = Validator::int($in, 'area_id', true, 1);
@@ -305,10 +282,8 @@ final class WebController {
         return ['id' => $id, 'reference' => $ref, 'code' => $code];
     }
 
-    // বাংলা: trackForm এর কাজ এখানে হয়।
     public function trackForm(): void { View::render('track', [], 'Track report'); }
 
-    // বাংলা: রিপোর্টের অবস্থা খোঁজে।
     public function track(): void {
         $this->csrf();
         $ref = strtoupper(trim((string)($_POST['reference'] ?? '')));
@@ -319,7 +294,6 @@ final class WebController {
         View::render('track', ['result' => $r, 'ref' => $ref], 'Track report');
     }
 
-    // বাংলা: ঘটনার তালিকা দেখায়।
     public function incidents(): void {
         $rows = Database::all('incidents', [], ['updated_at' => -1], 200);
         $areas = Queries::mapById('areas', array_column($rows, 'area_id'));
@@ -335,7 +309,6 @@ final class WebController {
         View::render('incidents', ['rows' => $rows], 'Incidents');
     }
 
-    // বাংলা: verifyIncident এর কাজ এখানে হয়।
     public function verifyIncident(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -358,7 +331,6 @@ final class WebController {
         redirect('/incidents');
     }
 
-    // বাংলা: evidence এর কাজ এখানে হয়।
     public function evidence(): void {
         $u = $this->needLogin();
         Policy::require($u, 'incident.verify');
@@ -373,7 +345,6 @@ final class WebController {
     }
 
     // Needs
-    // বাংলা: প্রয়োজনের তালিকা দেখায়।
     public function needs(): void {
         $needs = Database::all('needs', [], [], 200);
         $rank = ['critical' => 0, 'high' => 1, 'medium' => 2, 'low' => 3];
@@ -393,7 +364,6 @@ final class WebController {
         ], 'Needs and shortages');
     }
 
-    // বাংলা: createNeed এর কাজ এখানে হয়।
     public function createNeed(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -439,7 +409,6 @@ final class WebController {
         redirect('/needs');
     }
 
-    // বাংলা: approveNeed এর কাজ এখানে হয়।
     public function approveNeed(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -452,7 +421,6 @@ final class WebController {
     }
 
     // Inventory, offers, organizations
-    // বাংলা: মজুদের তালিকা দেখায়।
     public function inventory(): void {
         $lots = Database::all('inventory_lots', [], ['updated_at' => -1]);
         $orgs = Queries::mapById('organizations', array_column($lots, 'org_id'));
@@ -476,7 +444,6 @@ final class WebController {
         View::render('inventory', ['lots' => $lots, 'offers' => $offers, 'items' => Queries::items()], 'Inventory');
     }
 
-    // বাংলা: createLot এর কাজ এখানে হয়।
     public function createLot(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -517,7 +484,6 @@ final class WebController {
         redirect('/inventory');
     }
 
-    // বাংলা: createOffer এর কাজ এখানে হয়।
     public function createOffer(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -540,12 +506,10 @@ final class WebController {
         redirect('/inventory');
     }
 
-    // বাংলা: সংস্থার তালিকা দেখায়।
     public function organizations(): void {
         View::render('organizations', ['rows' => Database::all('organizations', [], ['created_at' => -1])], 'Organizations');
     }
 
-    // বাংলা: createOrg এর কাজ এখানে হয়।
     public function createOrg(): void {
         $this->csrf();
         $id = Database::insert('organizations', [
@@ -564,7 +528,6 @@ final class WebController {
         redirect('/organizations');
     }
 
-    // বাংলা: orgStatus এর কাজ এখানে হয়।
     public function orgStatus(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -581,7 +544,6 @@ final class WebController {
     }
 
     // Allocations
-    // বাংলা: বরাদ্দের তালিকা দেখায়।
     public function allocations(): void {
         $rows = Database::all('allocations', [], ['updated_at' => -1], 200);
         $needs = Queries::mapById('needs', array_column($rows, 'need_id'));
@@ -624,7 +586,6 @@ final class WebController {
         View::render('allocations', ['rows' => $rows, 'needs' => $approvedNeeds, 'lots' => $lots], 'Allocations');
     }
 
-    // বাংলা: requestAllocation এর কাজ এখানে হয়।
     public function requestAllocation(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -641,7 +602,6 @@ final class WebController {
         redirect('/allocations');
     }
 
-    // বাংলা: approveAllocation এর কাজ এখানে হয়।
     public function approveAllocation(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -651,7 +611,6 @@ final class WebController {
         redirect('/allocations');
     }
 
-    // বাংলা: dispatchAllocation এর কাজ এখানে হয়।
     public function dispatchAllocation(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -663,7 +622,6 @@ final class WebController {
         redirect('/allocations');
     }
 
-    // বাংলা: receiveAllocation এর কাজ এখানে হয়।
     public function receiveAllocation(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -673,7 +631,6 @@ final class WebController {
         redirect('/allocations');
     }
 
-    // বাংলা: verifyReceipt এর কাজ এখানে হয়।
     public function verifyReceipt(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -683,7 +640,6 @@ final class WebController {
         redirect('/allocations');
     }
 
-    // বাংলা: cancelAllocation এর কাজ এখানে হয়।
     public function cancelAllocation(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -694,7 +650,6 @@ final class WebController {
     }
 
     // Tasks, feedback, reports, audit, admin
-    // বাংলা: কাজের তালিকা দেখায়।
     public function tasks(): void {
         $u = $this->user();
         $rows = ($u && $u['role'] === 'volunteer')
@@ -714,7 +669,6 @@ final class WebController {
         ], 'Tasks');
     }
 
-    // বাংলা: createTask এর কাজ এখানে হয়।
     public function createTask(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -740,7 +694,6 @@ final class WebController {
         redirect('/tasks');
     }
 
-    // বাংলা: taskStatus এর কাজ এখানে হয়।
     public function taskStatus(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -755,7 +708,6 @@ final class WebController {
         redirect('/tasks');
     }
 
-    // বাংলা: মতামত নেয়।
     public function feedback(): void {
         $u = $this->user();
         $rows = [];
@@ -767,7 +719,6 @@ final class WebController {
         View::render('feedback', ['rows' => $rows, 'divisions' => Queries::divisions()], 'Feedback');
     }
 
-    // বাংলা: createFeedback এর কাজ এখানে হয়।
     public function createFeedback(): void {
         $this->csrf();
         $cat = Validator::enum($_POST, 'category', ['feedback', 'missing_aid', 'delivery_complaint', 'suspected_diversion', 'organization_dispute', 'safeguarding'], 'feedback');
@@ -792,7 +743,6 @@ final class WebController {
         redirect('/feedback');
     }
 
-    // বাংলা: reviewFeedback এর কাজ এখানে হয়।
     public function reviewFeedback(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -813,7 +763,6 @@ final class WebController {
         redirect('/feedback');
     }
 
-    // বাংলা: রিপোর্ট দেখায়।
     public function reports(): void {
         $rows = [];
         foreach (Database::all('needs', ['status' => 'approved'], ['id' => 1]) as $need) {
@@ -822,7 +771,6 @@ final class WebController {
         View::render('reports', ['rows' => $rows, 'stats' => Queries::stats()], 'Reports');
     }
 
-    // বাংলা: exportCsv এর কাজ এখানে হয়।
     public function exportCsv(): void {
         $u = $this->needLogin();
         Policy::require($u, 'report.export');
@@ -840,7 +788,6 @@ final class WebController {
         exit;
     }
 
-    // বাংলা: audit এর কাজ এখানে হয়।
     public function audit(): void {
         $u = $this->needLogin();
         Policy::require($u, 'audit.view');
@@ -853,7 +800,6 @@ final class WebController {
         View::render('audit', ['rows' => $rows], 'Audit');
     }
 
-    // বাংলা: adminData এর কাজ এখানে হয়।
     private function adminData(): array {
         $users = Database::all('users', [], ['id' => 1]);
         $orgs = Queries::mapById('organizations', array_column($users, 'org_id'));
@@ -871,14 +817,12 @@ final class WebController {
         ];
     }
 
-    // বাংলা: অ্যাডমিন পেজ দেখায়।
     public function admin(): void {
         $u = $this->needLogin();
         if ($u['role'] !== 'admin') throw new \RuntimeException('Forbidden', 403);
         View::render('admin', $this->adminData(), 'Admin');
     }
 
-    // বাংলা: adminRole এর কাজ এখানে হয়।
     public function adminRole(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -894,7 +838,6 @@ final class WebController {
         redirect('/admin');
     }
 
-    // বাংলা: createEvent এর কাজ এখানে হয়।
     public function createEvent(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -917,7 +860,6 @@ final class WebController {
         redirect('/admin');
     }
 
-    // বাংলা: createItem এর কাজ এখানে হয়।
     public function createItem(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -935,7 +877,6 @@ final class WebController {
         redirect('/admin');
     }
 
-    // বাংলা: নোটিফিকেশন দেখায়।
     public function notifications(): void {
         $u = $this->needLogin();
         $rows = Database::all('notifications', [
@@ -944,7 +885,6 @@ final class WebController {
         View::render('notifications', ['rows' => $rows], 'Notifications');
     }
 
-    // বাংলা: readNotification এর কাজ এখানে হয়।
     public function readNotification(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -956,7 +896,6 @@ final class WebController {
     }
 
     /** Create a role account with a password chosen by the administrator. */
-    // বাংলা: adminCreateUser এর কাজ এখানে হয়।
     public function adminCreateUser(): void {
         $this->csrf();
         $u = $this->needLogin();
@@ -989,7 +928,6 @@ final class WebController {
     }
 
     /** Presentation records, created and removed only by an administrator. */
-    // বাংলা: adminPresentation এর কাজ এখানে হয়।
     public function adminPresentation(): void {
         $this->csrf();
         $u = $this->needLogin();

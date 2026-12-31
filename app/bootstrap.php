@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: অ্যাপ চালুর প্রথম কাজ, ক্লাস লোড আর নিরাপত্তা হেডার। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 spl_autoload_register(function(string $class): void {
     $prefix='Shongjog\\'; if(!str_starts_with($class,$prefix)) return;

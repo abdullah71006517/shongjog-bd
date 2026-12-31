@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: অ্যাডমিন পেজ। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1); $csrf=\Shongjog\Core\Session::csrf();
 $icon=fn(string $n): string => '<svg class="ic" aria-hidden="true"><use href="'.url('assets/brand/icons.svg').'#i-'.$n.'"/></svg>';
 ?>

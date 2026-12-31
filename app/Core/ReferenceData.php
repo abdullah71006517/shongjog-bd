@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: প্রথমবারের প্রাথমিক তথ্য তৈরি করে। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Core;
 use Shongjog\Repositories\Store;
@@ -10,7 +9,6 @@ use Shongjog\Repositories\Store;
  * installer creates is the administrator entered by the operator.
  */
 final class ReferenceData {
-    // বাংলা: items এর কাজ এখানে হয়।
     public static function items(): array {
         return [
             ['code' => 'water_kit', 'name_en' => 'Drinking water kit', 'name_bn' => 'পানির কিট', 'sector' => 'WASH', 'unit' => 'kits'],
@@ -27,7 +25,6 @@ final class ReferenceData {
      * create the administrator account from operator input.
      * Returns counts for the installer summary.
      */
-    // বাংলা: install এর কাজ এখানে হয়।
     public static function install(Store $store, string $adminName, string $adminEmail, string $adminPassword): array {
         $store->ensureCollections();
         $areas = $store->upsertMany('areas', Geography::documents());

@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: ডাটা খোঁজার প্রশ্নগুলো এখানে। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Repositories;
 use Shongjog\Core\{Database, Geography};
@@ -10,7 +9,6 @@ use Shongjog\Services\GapService;
  * from small lookup sets, so no query ever scans the full union list.
  */
 final class Queries {
-    // বাংলা: stats এর কাজ এখানে হয়।
     public static function stats(): array {
         return [
             'active_events' => Database::count('events', ['status' => 'active']),
@@ -23,13 +21,11 @@ final class Queries {
         ];
     }
 
-    // বাংলা: geographyCounts এর কাজ এখানে হয়।
     public static function geographyCounts(): array {
         return Geography::counts();
     }
 
     /** Lookup map of id to document for one collection. */
-    // বাংলা: mapById এর কাজ এখানে হয়।
     public static function mapById(string $collection, array $ids): array {
         $ids = array_values(array_unique(array_filter(array_map(fn($v) => $v === null ? null : (int)$v, $ids))));
         if (!$ids) return [];
@@ -40,14 +36,12 @@ final class Queries {
         return $map;
     }
 
-    // বাংলা: areaName এর কাজ এখানে হয়।
     public static function areaName(?int $areaId): string {
         if (!$areaId) return '';
         $area = Database::one('areas', ['id' => $areaId]);
         return $area ? (string)$area['name_en'] : '';
     }
 
-    // বাংলা: areaPath এর কাজ এখানে হয়।
     public static function areaPath(?int $areaId): string {
         if (!$areaId) return '';
         $area = Database::one('areas', ['id' => $areaId]);
@@ -58,7 +52,6 @@ final class Queries {
      * One card per area that carries an approved need, with live gap
      * totals and real coordinates from the geography reference set.
      */
-    // বাংলা: areaCards এর কাজ এখানে হয়।
     public static function areaCards(): array {
         $needs = Database::all('needs', ['status' => 'approved'], ['id' => 1]);
         if (!$needs) return [];
@@ -110,7 +103,6 @@ final class Queries {
         return $out;
     }
 
-    // বাংলা: mapData এর কাজ এখানে হয়।
     public static function mapData(bool $public = false): array {
         $incidents = Database::all('incidents', [], ['updated_at' => -1], 200);
         $areas = self::mapById('areas', array_column($incidents, 'area_id'));
@@ -159,12 +151,10 @@ final class Queries {
         return ['areas' => $cards, 'incidents' => $incidentRows, 'facilities' => $facilities];
     }
 
-    // বাংলা: divisions এর কাজ এখানে হয়।
     public static function divisions(): array {
         return Database::all('areas', ['level' => 'division'], ['name_en' => 1]);
     }
 
-    // বাংলা: events এর কাজ এখানে হয়।
     public static function events(): array {
         $events = Database::all('events', [], ['created_at' => -1]);
         $areas = self::mapById('areas', array_column($events, 'area_id'));
@@ -176,7 +166,6 @@ final class Queries {
         return $events;
     }
 
-    // বাংলা: items এর কাজ এখানে হয়।
     public static function items(): array {
         return Database::all('items', [], ['sector' => 1, 'name_en' => 1]);
     }
@@ -188,7 +177,6 @@ final class Queries {
      * least half the approved need still missing. High means any
      * other remaining gap.
      */
-    // বাংলা: districtStatus এর কাজ এখানে হয়।
     public static function districtStatus(): array {
         $byDistrict = [];
         foreach (Database::all('needs', ['status' => 'approved'], ['id' => 1]) as $need) {
@@ -214,7 +202,6 @@ final class Queries {
     }
 
     /** Poster map data: shapes, per district status, division counts. */
-    // বাংলা: posterData এর কাজ এখানে হয়।
     public static function posterData(): array {
         $file = __DIR__ . '/../../assets/geo/districts.json';
         $geo = json_decode((string)@file_get_contents($file), true);

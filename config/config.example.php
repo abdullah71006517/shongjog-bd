@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: সেটিংসের উদাহরণ, আসল গোপন ফাইল Git এ যাবে না। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 // Nothing to edit. The JSON build works straight after extraction.
 // This file is only an example; config/config.php is not required.

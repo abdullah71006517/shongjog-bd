@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: সব টেস্ট এখানে, php tests/run.php দিলে চলবে। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 /**
  * Acceptance tests: php tests/run.php

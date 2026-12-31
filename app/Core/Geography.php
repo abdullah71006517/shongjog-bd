@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: বিভাগ জেলা উপজেলা ইউনিয়নের তথ্য এখানে। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Core;
 
@@ -19,7 +18,6 @@ namespace Shongjog\Core;
 final class Geography {
     private static ?array $data = null;
 
-    // বাংলা: data এর কাজ এখানে হয়।
     public static function data(): array {
         if (self::$data !== null) return self::$data;
         $file = __DIR__ . '/../../database/geography.json';
@@ -29,7 +27,6 @@ final class Geography {
         return self::$data;
     }
 
-    // বাংলা: counts এর কাজ এখানে হয়।
     public static function counts(): array {
         $data = self::data();
         return [
@@ -40,7 +37,6 @@ final class Geography {
         ];
     }
 
-    // বাংলা: areaId এর কাজ এখানে হয়।
     public static function areaId(string $level, int $sourceId): int {
         return match ($level) {
             'division' => 1000000 + $sourceId,
@@ -56,7 +52,6 @@ final class Geography {
      * Ancestor names and ids are stored on each document so lists and
      * map cards never need a join across 4540 unions.
      */
-    // বাংলা: documents এর কাজ এখানে হয়।
     public static function documents(): array {
         $data = self::data();
         $now = gmdate('Y-m-d H:i:s');
@@ -170,7 +165,6 @@ final class Geography {
     }
 
     /** Children of one parent area, or all divisions when parent is null. */
-    // বাংলা: children এর কাজ এখানে হয়।
     public static function children(?int $parentId): array {
         if ($parentId === null) {
             return Database::all('areas', ['level' => 'division'], ['name_en' => 1]);
@@ -184,7 +178,6 @@ final class Geography {
      * database on first visit, so the picker never ships 4540
      * options to the browser.
      */
-    // বাংলা: searchUnions এর কাজ এখানে হয়।
     public static function searchUnions(string $query, int $limit = 20): array {
         $query = trim($query);
         if (mb_strlen($query) < 2) return [];

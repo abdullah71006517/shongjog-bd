@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: কমান্ড সেন্টার পেজ। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 $icon=fn(string $n): string => '<svg class="ic" aria-hidden="true"><use href="'.url('assets/brand/icons.svg').'#i-'.$n.'"/></svg>';
 $seg=function(float $approved,float $delivered,float $incoming,float $gap): string {

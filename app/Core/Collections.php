@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: কোন কোন টেবিল বা কালেকশন আছে তার তালিকা। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Core;
 
@@ -10,7 +9,6 @@ namespace Shongjog\Core;
  * which matches optional keys such as client_uuid and idempotency_key.
  */
 final class Collections {
-    // বাংলা: definitions এর কাজ এখানে হয়।
     public static function definitions(): array {
         return [
             'organizations' => ['indexes' => [
@@ -113,7 +111,6 @@ final class Collections {
         ];
     }
 
-    // বাংলা: names এর কাজ এখানে হয়।
     public static function names(): array {
         return array_keys(self::definitions());
     }

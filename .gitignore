@@ -1,4 +1,3 @@
-# গোপন / লাইভ ফাইল Git এ যাবে না
 .env
 config/config.php
 database/.data.lock

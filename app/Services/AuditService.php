@@ -1,11 +1,9 @@
 <?php
-// বাংলা মন্তব্য: কে কী করল তার হিসাব রাখে। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Services;
 use Shongjog\Core\Database;
 
 final class AuditService {
-    // বাংলা: log এর কাজ এখানে হয়।
     public static function log(?int $actor, string $action, string $type, ?int $id, ?string $before = null, ?string $after = null, ?string $reason = null): void {
         try {
             Database::insert('audit_events', [
@@ -23,7 +21,6 @@ final class AuditService {
         }
     }
 
-    // বাংলা: notify এর কাজ এখানে হয়।
     public static function notify(?int $userId, ?string $role, string $title, string $body = '', string $link = ''): void {
         try {
             Database::insert('notifications', [

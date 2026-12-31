@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: ফর্মের তথ্য ঠিক আছে কিনা যাচাই করে। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Validators;
 final class Validator {

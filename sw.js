@@ -1,4 +1,3 @@
-// বাংলা মন্তব্য: অফলাইনে সাইট চলার জন্য ক্যাশ রাখে। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 const CACHE='shongjog-shell-v1';
 const SHELL=['./','./assets/css/app.css','./assets/js/app.js','./assets/brand/logo.svg','./manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});

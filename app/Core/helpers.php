@@ -1,19 +1,15 @@
 <?php
-// বাংলা মন্তব্য: ছোট ছোট সাহায্যকারী ফাংশন, যেমন লেখা নিরাপদ করা আর লিংক বানানো। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 use Shongjog\Core\{I18n, Session};
 
-// বাংলা: e এর কাজ এখানে হয়।
 function e(mixed $v): string {
     return htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
-// বাংলা: t এর কাজ এখানে হয়।
 function t(string $k): string {
     return I18n::t($k);
 }
 
-// বাংলা: url এর কাজ এখানে হয়।
 function url(string $path = '/'): string {
     $base = rtrim((string)($_SERVER['SCRIPT_NAME'] ?? '/index.php'), '/');
     $dir = dirname($base);
@@ -21,19 +17,16 @@ function url(string $path = '/'): string {
     return $dir . '/' . ltrim($path, '/');
 }
 
-// বাংলা: redirect এর কাজ এখানে হয়।
 function redirect(string $path): never {
     header('Location: ' . url($path));
     exit;
 }
 
-// বাংলা: flash এর কাজ এখানে হয়।
 function flash(string $type, string $msg): void {
     Session::start();
     $_SESSION['_flash'][] = [$type, $msg];
 }
 
-// বাংলা: flashes এর কাজ এখানে হয়।
 function flashes(): array {
     Session::start();
     $f = $_SESSION['_flash'] ?? [];
@@ -41,12 +34,10 @@ function flashes(): array {
     return $f;
 }
 
-// বাংলা: now_utc এর কাজ এখানে হয়।
 function now_utc(): string {
     return gmdate('Y-m-d H:i:s');
 }
 
-// বাংলা: fmt_dt এর কাজ এখানে হয়।
 function fmt_dt(?string $utc): string {
     if (!$utc) return 'Not set';
     try {
@@ -58,12 +49,10 @@ function fmt_dt(?string $utc): string {
     }
 }
 
-// বাংলা: num এর কাজ এখানে হয়।
 function num(mixed $v): string {
     return number_format((float)$v, ((float)$v == floor((float)$v) ? 0 : 2));
 }
 
-// বাংলা: badge এর কাজ এখানে হয়।
 function badge(string $s): string {
     $map = [
         'verified' => 'green',
@@ -87,7 +76,6 @@ function badge(string $s): string {
     return '<span class="badge b-' . $c . '">' . e(str_replace('_', ' ', ucfirst($s))) . '</span>';
 }
 
-// বাংলা: is_stale এর কাজ এখানে হয়।
 function is_stale(?string $updated, int $hours = 24): bool {
     if (!$updated) return true;
     return strtotime($updated . ' UTC') < time() - $hours * 3600;
@@ -99,7 +87,6 @@ function is_stale(?string $updated, int $hours = 24): bool {
  * the geography endpoint, so the browser never receives all 4540
  * unions at once. Union search covers the full national list.
  */
-// বাংলা: area_picker এর কাজ এখানে হয়।
 function area_picker(array $divisions, string $name = 'area_id', bool $required = true, string $label = 'Union', bool $standalone = false): string {
     $id = 'picker-' . preg_replace('/[^a-z0-9]+/', '-', $name) . '-' . bin2hex(random_bytes(3));
     $bn = I18n::lang() === 'bn';

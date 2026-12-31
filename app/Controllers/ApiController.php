@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: API এর উত্তর এখান থেকে যায়। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Controllers;
 use Shongjog\Core\{Database, Session, View, Geography};
@@ -8,21 +7,18 @@ use Shongjog\Services\{GapService, RecommendationService, AllocationService};
 use Shongjog\Policies\Policy;
 
 final class ApiController {
-    // বাংলা: body এর কাজ এখানে হয়।
     private function body(): array {
         $raw = file_get_contents('php://input') ?: '';
         $json = json_decode($raw, true);
         return is_array($json) ? $json : $_POST;
     }
 
-    // বাংলা: csrf এর কাজ এখানে হয়।
     private function csrf(): void {
         if (!Session::checkCsrf($_SERVER['HTTP_X_CSRF_TOKEN'] ?? $_POST['_csrf'] ?? null)) {
             View::errorJson('CSRF', 'Session check failed', 419);
         }
     }
 
-    // বাংলা: rate এর কাজ এখানে হয়।
     private function rate(string $bucket, int $limit = 120): void {
         $window = gmdate('Y-m-d H:i:00');
         $key = $bucket . ':' . ($_SERVER['REMOTE_ADDR'] ?? 'cli');
@@ -34,19 +30,16 @@ final class ApiController {
         if ($hits > $limit) View::errorJson('RATE_LIMITED', 'Too many requests', 429);
     }
 
-    // বাংলা: events এর কাজ এখানে হয়।
     public function events(): void {
         $this->rate('api');
         View::json(Queries::events());
     }
 
-    // বাংলা: mapSummary এর কাজ এখানে হয়।
     public function mapSummary(): void {
         $this->rate('api');
         View::json(Queries::mapData(!Session::user()));
     }
 
-    // বাংলা: shortages এর কাজ এখানে হয়।
     public function shortages(): void {
         $this->rate('api');
         $out = [];
@@ -67,20 +60,17 @@ final class ApiController {
     }
 
     /** Home aid ledger figures, same shape the ledger card renders. */
-    // বাংলা: ledger এর কাজ এখানে হয়।
     public function ledger(): void {
         $this->rate('api');
         View::json(GapService::ledgerSummary());
     }
 
-    // বাংলা: recommendations এর কাজ এখানে হয়।
     public function recommendations(): void {
         $u = Session::user();
         if (!$u) View::errorJson('UNAUTHORIZED', 'Log in required', 401);
         View::json(RecommendationService::suggestions(10));
     }
 
-    // বাংলা: createIncident এর কাজ এখানে হয়।
     public function createIncident(): void {
         $this->rate('incident', 30);
         $this->csrf();
@@ -92,7 +82,6 @@ final class ApiController {
         }
     }
 
-    // বাংলা: sync এর কাজ এখানে হয়।
     public function sync(): void {
         $this->rate('sync', 60);
         $this->csrf();
@@ -122,7 +111,6 @@ final class ApiController {
         }
     }
 
-    // বাংলা: createAllocation এর কাজ এখানে হয়।
     public function createAllocation(): void {
         $this->csrf();
         $u = Session::user();
@@ -144,7 +132,6 @@ final class ApiController {
     }
 
     /** Geography counts and cascading picker data. */
-    // বাংলা: geographyCounts এর কাজ এখানে হয়।
     public function geographyCounts(): void {
         $this->rate('api');
         View::json([
@@ -154,7 +141,6 @@ final class ApiController {
         ]);
     }
 
-    // বাংলা: geographyChildren এর কাজ এখানে হয়।
     public function geographyChildren(): void {
         $this->rate('api');
         $parent = isset($_GET['parent_id']) && $_GET['parent_id'] !== '' ? (int)$_GET['parent_id'] : null;
@@ -162,14 +148,12 @@ final class ApiController {
         View::json(array_map(fn(array $row): array => self::areaPayload($row), $rows));
     }
 
-    // বাংলা: geographySearch এর কাজ এখানে হয়।
     public function geographySearch(): void {
         $this->rate('api');
         $rows = Geography::searchUnions((string)($_GET['q'] ?? ''), 20);
         View::json(array_map(fn(array $row): array => self::areaPayload($row), $rows));
     }
 
-    // বাংলা: areaPayload এর কাজ এখানে হয়।
     private static function areaPayload(array $row): array {
         return [
             'id' => (int)$row['id'],
@@ -183,7 +167,6 @@ final class ApiController {
         ];
     }
 
-    // বাংলা: API ঠিক আছে কিনা বলে।
     public function health(): void {
         try {
             Database::store()->ping();

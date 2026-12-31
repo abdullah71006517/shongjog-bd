@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: প্রয়োজনের তালিকার পেজ। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1); $csrf=\Shongjog\Core\Session::csrf();
 $icon=fn(string $n): string => '<svg class="ic" aria-hidden="true"><use href="'.url('assets/brand/icons.svg').'#i-'.$n.'"/></svg>';
 $totalGap=0; foreach($rows as $g) $totalGap+=(float)$g['gap'];

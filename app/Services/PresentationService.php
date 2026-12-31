@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: উপস্থাপনার তথ্য সাজানোর কাজ। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Services;
 use Shongjog\Core\Database;
@@ -17,13 +16,11 @@ use Shongjog\Core\Database;
 final class PresentationService {
     public const SOURCE = 'presentation';
 
-    // বাংলা: exists এর কাজ এখানে হয়।
     public static function exists(): bool {
         return Database::one('events', ['source' => self::SOURCE]) !== null;
     }
 
     /** Create the linked set, or return the existing set summary. */
-    // বাংলা: create এর কাজ এখানে হয়।
     public static function create(int $adminId): array {
         $existing = Database::one('events', ['source' => self::SOURCE]);
         if ($existing) return ['created' => false, 'event_id' => (int)$existing['id']] + self::summary();
@@ -202,7 +199,6 @@ final class PresentationService {
     }
 
     /** Delete only the labelled presentation records. */
-    // বাংলা: remove এর কাজ এখানে হয়।
     public static function remove(int $adminId): array {
         $event = Database::one('events', ['source' => self::SOURCE]);
         if (!$event) return ['removed' => false, 'deleted' => 0];
@@ -232,7 +228,6 @@ final class PresentationService {
         return ['removed' => true, 'deleted' => $deleted];
     }
 
-    // বাংলা: summary এর কাজ এখানে হয়।
     public static function summary(): array {
         $ledger = GapService::ledgerSummary();
         return [
@@ -245,7 +240,6 @@ final class PresentationService {
         ];
     }
 
-    // বাংলা: presentationUnion এর কাজ এখানে হয়।
     private static function presentationUnion(): ?array {
         $unions = Database::all('areas', ['level' => 'union', 'district_name' => 'Sunamganj'], ['id' => 1], 1);
         if ($unions) return $unions[0];

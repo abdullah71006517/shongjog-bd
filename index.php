@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: সব রুট এখানে আছে, কোন পেজে কোন কাজ হবে তা ঠিক করে। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 require __DIR__.'/app/bootstrap.php';
 use Shongjog\Core\{Config,View};

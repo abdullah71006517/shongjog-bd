@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: ত্রাণ বরাদ্দের হিসাব আর নিয়ম এখানে। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Services;
 use Shongjog\Core\Database;
@@ -26,7 +25,6 @@ final class AllocationService {
         'cancelled' => [],
     ];
 
-    // বাংলা: request এর কাজ এখানে হয়।
     public static function request(int $needId, int $lotId, float $qty, ?int $actor, ?string $eta = null, ?string $idem = null): int {
         if ($qty <= 0) throw new \InvalidArgumentException('Quantity must be greater than zero');
         if ($idem) {
@@ -64,7 +62,6 @@ final class AllocationService {
     }
 
     /** Approve and reserve in one guarded atomic step. */
-    // বাংলা: approveAndReserve এর কাজ এখানে হয়।
     public static function approveAndReserve(int $allocId, int $actor): void {
         Database::tx(function () use ($allocId, $actor) {
             $allocation = Database::one('allocations', ['id' => $allocId]);
@@ -98,7 +95,6 @@ final class AllocationService {
         });
     }
 
-    // বাংলা: dispatch এর কাজ এখানে হয়।
     public static function dispatch(int $allocId, int $actor, string $carrier = '', ?string $eta = null): void {
         Database::tx(function () use ($allocId, $actor, $carrier, $eta) {
             $allocation = Database::one('allocations', ['id' => $allocId]);
@@ -127,7 +123,6 @@ final class AllocationService {
         });
     }
 
-    // বাংলা: receive এর কাজ এখানে হয়।
     public static function receive(int $allocId, float $qty, ?int $actor, string $note = '', ?string $idem = null): int {
         if ($qty <= 0) throw new \InvalidArgumentException('Received quantity must be greater than zero');
         if ($idem) {
@@ -165,7 +160,6 @@ final class AllocationService {
         return $id;
     }
 
-    // বাংলা: verifyReceipt এর কাজ এখানে হয়।
     public static function verifyReceipt(int $receiptId, int $actor): void {
         Database::tx(function () use ($receiptId, $actor) {
             $receipt = Database::one('delivery_receipts', ['id' => $receiptId]);
@@ -195,7 +189,6 @@ final class AllocationService {
         });
     }
 
-    // বাংলা: cancel এর কাজ এখানে হয়।
     public static function cancel(int $allocId, int $actor): void {
         Database::tx(function () use ($allocId, $actor) {
             $allocation = Database::one('allocations', ['id' => $allocId]);

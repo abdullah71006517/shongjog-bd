@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: সাধারণ বার্তার পেজ। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 $icon=fn(string $n): string => '<svg class="ic" aria-hidden="true"><use href="'.url('assets/brand/icons.svg').'#i-'.$n.'"/></svg>';
 $isGuidance=str_contains((string)$heading,'guidance')||str_contains((string)$heading,'নির্দেশনা');

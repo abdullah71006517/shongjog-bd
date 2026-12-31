@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: সব পেজের উপরের আর নিচের অংশ। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 $u=$user??null; $path='/'.trim((string)($_GET['r']??''),'/'); if($path==='//')$path='/';
 $langNow=$lang??'en'; $bn=$langNow==='bn';

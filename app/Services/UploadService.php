@@ -1,9 +1,7 @@
 <?php
-// বাংলা মন্তব্য: ছবি বা ফাইল আপলোডের কাজ। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Services;
 final class UploadService {
-    // বাংলা: storeEvidence এর কাজ এখানে হয়।
     public static function storeEvidence(array $file): ?string {
         if(empty($file['tmp_name'])||($file['error']??UPLOAD_ERR_NO_FILE)===UPLOAD_ERR_NO_FILE) return null;
         if(($file['error']??1)!==UPLOAD_ERR_OK) throw new \InvalidArgumentException('Upload failed');

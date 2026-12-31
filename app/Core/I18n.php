@@ -1,30 +1,25 @@
 <?php
-// বাংলা মন্তব্য: বাংলা ইংরেজি ভাষা বদলের কাজ এখানে। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Core;
 
 final class I18n {
-    // বাংলা: lang এর কাজ এখানে হয়।
     public static function lang(): string {
         Session::start();
         $l = $_SESSION['lang'] ?? ($_COOKIE['lang'] ?? 'en');
         return in_array($l, ['en', 'bn'], true) ? $l : 'en';
     }
 
-    // বাংলা: set এর কাজ এখানে হয়।
     public static function set(string $l): void {
         Session::start();
         $_SESSION['lang'] = in_array($l, ['en', 'bn'], true) ? $l : 'en';
         setcookie('lang', $_SESSION['lang'], ['expires' => time() + 86400 * 180, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
     }
 
-    // বাংলা: t এর কাজ এখানে হয়।
     public static function t(string $k): string {
         $d = self::dict();
         return $d[self::lang()][$k] ?? $d['en'][$k] ?? $k;
     }
 
-    // বাংলা: dict এর কাজ এখানে হয়।
     private static function dict(): array {
         return [
             'en' => [

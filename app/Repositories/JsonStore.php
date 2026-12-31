@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: JSON ফাইলে ডাটা রাখা আর পড়ার মূল কাজ, ফাইল লক সহ। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Repositories;
 use Shongjog\Core\ReferenceData;
@@ -19,7 +18,6 @@ final class JsonStore implements Store {
     private int $txDepth = 0;
     private bool $dirty = false;
 
-    // বাংলা: __construct এর কাজ এখানে হয়।
     public function __construct(?string $file = null) {
         $this->file = $file ?: __DIR__ . '/../../database/data.json';
         $dir = dirname($this->file);
@@ -45,7 +43,6 @@ final class JsonStore implements Store {
         }
     }
 
-    // বাংলা: __destruct এর কাজ এখানে হয়।
     public function __destruct() {
         if ($this->lockHandle) {
             flock($this->lockHandle, LOCK_UN);
@@ -54,7 +51,6 @@ final class JsonStore implements Store {
         }
     }
 
-    // বাংলা: প্রথমবারের তথ্য বসায়।
     private function seed(): void {
         $seedFile = dirname($this->file) . '/seed.json';
         if (is_file($seedFile)) {
@@ -70,7 +66,6 @@ final class JsonStore implements Store {
         $this->save();
     }
 
-    // বাংলা: JSON ফাইলে তথ্য লেখে।
     private function save(): void {
         $json = json_encode($this->inner->exportState(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         if ($json === false) throw new \RuntimeException('Database could not be encoded as JSON.');
@@ -87,65 +82,53 @@ final class JsonStore implements Store {
         $this->dirty = false;
     }
 
-    // বাংলা: changed এর কাজ এখানে হয়।
     private function changed(): void {
         $this->dirty = true;
         if ($this->txDepth === 0) $this->save();
     }
 
-    // বাংলা: নতুন তথ্য যোগ করে।
     public function insert(string $collection, array $document): int {
         $id = $this->inner->insert($collection, $document);
         $this->changed();
         return $id;
     }
-    // বাংলা: upsertMany এর কাজ এখানে হয়।
     public function upsertMany(string $collection, array $documents): int {
         $n = $this->inner->upsertMany($collection, $documents);
         $this->changed();
         return $n;
     }
-    // বাংলা: একটি তথ্য খোঁজে।
     public function findOne(string $collection, array $filter = []): ?array {
         return $this->inner->findOne($collection, $filter);
     }
-    // বাংলা: তথ্য খোঁজে।
     public function find(string $collection, array $filter = [], array $sort = [], int $limit = 0, int $offset = 0): array {
         return $this->inner->find($collection, $filter, $sort, $limit, $offset);
     }
-    // বাংলা: কয়টি তথ্য আছে গোনে।
     public function count(string $collection, array $filter = []): int {
         return $this->inner->count($collection, $filter);
     }
-    // বাংলা: তথ্য বদলায়।
     public function update(string $collection, array $filter, array $set, array $inc = []): int {
         $n = $this->inner->update($collection, $filter, $set, $inc);
         if ($n > 0) $this->changed();
         return $n;
     }
-    // বাংলা: updateOneAtomic এর কাজ এখানে হয়।
     public function updateOneAtomic(string $collection, array $filter, array $set, array $inc = []): ?array {
         $row = $this->inner->updateOneAtomic($collection, $filter, $set, $inc);
         if ($row !== null) $this->changed();
         return $row;
     }
-    // বাংলা: তথ্য মুছে ফেলে।
     public function delete(string $collection, array $filter): int {
         $n = $this->inner->delete($collection, $filter);
         if ($n > 0) $this->changed();
         return $n;
     }
-    // বাংলা: increment এর কাজ এখানে হয়।
     public function increment(string $collection, array $filter, string $field, array $setOnInsert = []): int {
         $value = $this->inner->increment($collection, $filter, $field, $setOnInsert);
         $this->changed();
         return $value;
     }
-    // বাংলা: ensureCollections এর কাজ এখানে হয়।
     public function ensureCollections(): void {
         $this->inner->ensureCollections();
     }
-    // বাংলা: সব কাজ একসাথে সফল বা বাতিল করে।
     public function transaction(callable $work): mixed {
         $this->txDepth++;
         try {
@@ -159,7 +142,6 @@ final class JsonStore implements Store {
         if ($this->txDepth === 0 && $this->dirty) $this->save();
         return $result;
     }
-    // বাংলা: ping এর কাজ এখানে হয়।
     public function ping(): void {
         if (!is_file($this->file)) throw new \RuntimeException('JSON database file is missing.');
     }

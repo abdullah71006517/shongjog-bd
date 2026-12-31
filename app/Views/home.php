@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: হোম পেজের ডিজাইন। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 $icon=fn(string $n): string => '<svg class="ic" aria-hidden="true"><use href="'.url('assets/brand/icons.svg').'#i-'.$n.'"/></svg>';
 $bn=($lang??'en')==='bn';

@@ -1,4 +1,3 @@
-// বাংলা মন্তব্য: ব্রাউজারের সব কাজ, মেনু মানচিত্র অফলাইন আর ভাষা। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 (function(){
 "use strict";
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;

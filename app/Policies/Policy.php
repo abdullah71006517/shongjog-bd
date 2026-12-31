@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: কে কোন কাজ করতে পারবে তার নিয়ম। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Policies;
 final class Policy {

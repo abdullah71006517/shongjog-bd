@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: সাইট তৈরি আছে কিনা দেখার পেজ, কোনো ফর্ম লাগে না। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 /** JSON build: nothing to install. Opening this page loads the shipped JSON operations data. */
 require __DIR__ . '/app/bootstrap.php';

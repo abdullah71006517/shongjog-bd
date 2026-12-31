@@ -1,5 +1,4 @@
 <?php
-// বাংলা মন্তব্য: কোথায় আগে সাহায্য দরকার তার পরামর্শ দেয়। কাজ বদলানো হয়নি, শুধু মন্তব্য যোগ করা হয়েছে।
 declare(strict_types=1);
 namespace Shongjog\Services;
 use Shongjog\Core\Database;
@@ -7,7 +6,6 @@ use Shongjog\Repositories\Queries;
 
 final class RecommendationService {
     /** Rules based suggestions with a plain reason. A person approves before anything moves. */
-    // বাংলা: suggestions এর কাজ এখানে হয়।
     public static function suggestions(int $limit = 10): array {
         $out = [];
         foreach (GapService::priorityQueue(50) as $g) {
